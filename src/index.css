@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    --bg-canvas: #f6f8f7;
+    --bg-surface: #ffffff;
+    --bg-subtle: #edf1ef;
+    --border-hairline: #dce3df;
+    --text-primary: #1c2623;
+    --text-secondary: #4e5e58;
+    --text-muted: #687872;
+    --accent-primary: #245c52;
+    --accent-hover: #1b463e;
+    --accent-soft: #e3efec;
+    --accent-ink: #ffffff;
+  }
+
+  html[data-calm="true"] {
+    --bg-canvas: #f2f3f2;
+    --bg-surface: #f8f9f8;
+    --bg-subtle: #e7e9e8;
+    --border-hairline: #d4d7d5;
+    --text-primary: #222524;
+    --text-secondary: #4a4e4c;
+    --text-muted: #646866;
+    --accent-primary: #3b4240;
+    --accent-hover: #292e2d;
+    --accent-soft: #e5e7e6;
+    --accent-ink: #ffffff;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, code, pre {
+    font-family: var(--font-mono);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Modo Baja Estimulación (Calma) y prefers-reduced-motion: elimina animaciones y transiciones */
+html[data-calm="true"] *,
+html[data-calm="true"] *::before,
+html[data-calm="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
